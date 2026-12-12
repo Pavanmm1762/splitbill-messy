@@ -12,17 +12,9 @@ def load(client: TestClient) -> int:
         "/groups",
         json={"name": "Friday dinner", "participants": ["Dev", "Rhea", "Asha"]},
     )
+    created.raise_for_status()
     group_id = created.json()["id"]
-    client.post(
-        f"/groups/{group_id}/expenses",
-        json={
-            "payer": "Asha",
-            "amount": "100.00",
-            "description": "dinner",
-            "participants": ["Asha", "Dev", "Rhea"],
-        },
-    )
-    client.post(
+    expense = client.post(
         f"/groups/{group_id}/expenses",
         json={
             "payer": "Asha",
@@ -31,6 +23,7 @@ def load(client: TestClient) -> int:
             "participants": ["Dev", "Rhea", "Asha"],
         },
     )
+    expense.raise_for_status()
     return group_id
 
 

@@ -28,7 +28,7 @@ python -m app.demo
 pytest
 ```
 
-This worked when the demo prints a settlement, and the last line of `pytest` includes `2 passed`. The amounts will not be Dev ₹34.00 and Rhea ₹33.00. That is the bug.
+This worked when the demo prints Dev paying ₹34.00 and Rhea paying ₹33.00, and all tests pass.
 
 ## 3. A new terminal
 

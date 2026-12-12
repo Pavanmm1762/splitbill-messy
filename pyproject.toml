@@ -1,13 +1,16 @@
 [project]
 name = "splitbill"
 version = "0.1.0"
-description = "Messy SplitBill starter for the Zero-Friction workshop."
+description = "A group expense API with exact rupee settlement and SQLite storage."
 requires-python = ">=3.11"
 dependencies = [
   "fastapi==0.128.0",
   "uvicorn==0.40.0",
   "pydantic==2.12.5",
 ]
+
+[project.optional-dependencies]
+dev = ["httpx==0.28.1", "pytest==9.0.2", "ruff"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -18,4 +21,3 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["F"]
-ignore = ["F401"]
