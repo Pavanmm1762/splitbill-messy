@@ -11,7 +11,9 @@ from app.main import create_app
 
 def show_dinner() -> None:
     with TestClient(create_app()) as client:
-        created = client.post("/groups", json={"name": "Friday dinner", "participants": ["Dev", "Rhea", "Asha"]})
+        created = client.post(
+            "/groups", json={"name": "Friday dinner", "participants": ["Dev", "Rhea", "Asha"]}
+        )
         created.raise_for_status()
         group_id = created.json()["id"]
         expense = client.post(

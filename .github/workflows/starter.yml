@@ -1,4 +1,4 @@
-name: Starter tests
+name: Tests and code quality
 
 on:
   push:
@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: pytest
+      - run: pip install -r requirements.txt ruff pytest-cov
+      - run: ruff check app tests main.py seed_data.py
+      - run: ruff format --check app tests main.py seed_data.py
+      - run: pytest --cov=app --cov-report=term-missing

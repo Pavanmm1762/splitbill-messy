@@ -9,7 +9,9 @@ def balances_for(expenses: list[dict], members: list[str]) -> dict[str, int]:
         amount = to_paise(expense["amount"])
         participants = expense["participants"] or list(members)
         balances[expense["payer"]] += amount
-        for person, share in zip(participants, split_shares(amount, len(participants)), strict=True):
+        for person, share in zip(
+            participants, split_shares(amount, len(participants)), strict=True
+        ):
             balances[person] -= share
     return balances
 

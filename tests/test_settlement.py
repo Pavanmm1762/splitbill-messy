@@ -24,6 +24,17 @@ def test_money_round_trip(paise):
     assert to_paise(as_money(paise)) == paise
 
 
+@pytest.mark.parametrize("count", [0, -1])
+def test_split_rejects_nonpositive_participant_count(count):
+    with pytest.raises(ValueError, match="an expense needs participants"):
+        split_shares(10000, count)
+
+
+def test_signed_money_formatting():
+    assert as_money(-105) == "-1.05"
+    assert as_money(0) == "0.00"
+
+
 def test_multiple_expenses_fully_settle():
     members = ["Dev", "Rhea", "Asha"]
     expenses = [
@@ -43,9 +54,17 @@ def test_multiple_expenses_fully_settle():
 
 def test_participant_order_controls_remainder():
     expense = {"payer": "Asha", "amount": "100.00", "participants": ["Rhea", "Dev", "Asha"]}
-    assert balances_for([expense], ["Dev", "Rhea", "Asha"]) == {"Dev": -3300, "Rhea": -3400, "Asha": 6700}
+    assert balances_for([expense], ["Dev", "Rhea", "Asha"]) == {
+        "Dev": -3300,
+        "Rhea": -3400,
+        "Asha": 6700,
+    }
 
 
 def test_missing_participants_in_engine_use_group_order():
     expense = {"payer": "Asha", "amount": "100.00", "participants": []}
-    assert balances_for([expense], ["Dev", "Rhea", "Asha"]) == {"Dev": -3400, "Rhea": -3300, "Asha": 6700}
+    assert balances_for([expense], ["Dev", "Rhea", "Asha"]) == {
+        "Dev": -3400,
+        "Rhea": -3300,
+        "Asha": 6700,
+    }

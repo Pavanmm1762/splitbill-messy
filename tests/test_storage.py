@@ -11,7 +11,9 @@ def test_failed_group_write_is_rolled_back(client):
     with get_conn() as conn:
         assert conn.execute("SELECT COUNT(*) FROM groups").fetchone()[0] == 0
         assert conn.execute("SELECT COUNT(*) FROM members").fetchone()[0] == 0
-    assert client.post("/groups", json={"name": "Valid", "participants": ["Dev"]}).status_code == 201
+    assert (
+        client.post("/groups", json={"name": "Valid", "participants": ["Dev"]}).status_code == 201
+    )
 
 
 def test_connection_closes_after_use(client):

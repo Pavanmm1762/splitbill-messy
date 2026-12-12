@@ -1,8 +1,8 @@
 """SQLite persistence with bound parameters and explicit connection lifetimes."""
 
 import sqlite3
-from contextlib import contextmanager
 from collections.abc import Iterator
+from contextlib import contextmanager
 
 from app.config import database_path
 
@@ -61,11 +61,19 @@ def get_group(group_id: int) -> dict | None:
         row = conn.execute("SELECT id, name FROM groups WHERE id = ?", (group_id,)).fetchone()
         if row is None:
             return None
-        people = conn.execute("SELECT name FROM members WHERE group_id = ? ORDER BY position", (group_id,)).fetchall()
-        return {"id": row["id"], "name": row["name"], "participants": [person["name"] for person in people]}
+        people = conn.execute(
+            "SELECT name FROM members WHERE group_id = ? ORDER BY position", (group_id,)
+        ).fetchall()
+        return {
+            "id": row["id"],
+            "name": row["name"],
+            "participants": [person["name"] for person in people],
+        }
 
 
-def insert_expense(group_id: int, payer: str, amount: str, description: str, participants: list[str]) -> int:
+def insert_expense(
+    group_id: int, payer: str, amount: str, description: str, participants: list[str]
+) -> int:
     with get_conn() as conn:
         expense_id = conn.execute(
             "INSERT INTO expenses (group_id, payer, amount, description) VALUES (?, ?, ?, ?)",
@@ -81,11 +89,13 @@ def insert_expense(group_id: int, payer: str, amount: str, description: str, par
 def list_expenses(group_id: int) -> list[dict]:
     with get_conn() as conn:
         rows = conn.execute(
-            "SELECT id, payer, amount, description FROM expenses WHERE group_id = ? ORDER BY id", (group_id,)
+            "SELECT id, payer, amount, description FROM expenses WHERE group_id = ? ORDER BY id",
+            (group_id,),
         ).fetchall()
         shares = conn.execute(
             "SELECT s.expense_id, s.name FROM expense_shares s "
-            "JOIN expenses e ON e.id = s.expense_id WHERE e.group_id = ? ORDER BY s.expense_id, s.position",
+            "JOIN expenses e ON e.id = s.expense_id "
+            "WHERE e.group_id = ? ORDER BY s.expense_id, s.position",
             (group_id,),
         ).fetchall()
     people = {}

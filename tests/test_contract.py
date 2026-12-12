@@ -2,7 +2,9 @@ import pytest
 
 
 def test_settlement_and_summary(client, group_id):
-    response = client.post(f"/groups/{group_id}/expenses", json={"payer": "Asha", "amount": "100.00"})
+    response = client.post(
+        f"/groups/{group_id}/expenses", json={"payer": "Asha", "amount": "100.00"}
+    )
     assert response.status_code == 201
     assert response.json()["participants"] == ["Dev", "Rhea", "Asha"]
     transfers = client.get(f"/groups/{group_id}/settlement").json()["transfers"]
@@ -18,13 +20,31 @@ def test_settlement_and_summary(client, group_id):
 def test_missing_group(client, endpoint):
     url = f"/groups/999{endpoint}"
     response = (
-        client.post(url, json={"payer": "Asha", "amount": "10.00"}) if endpoint == "/expenses" else client.get(url)
+        client.post(url, json={"payer": "Asha", "amount": "10.00"})
+        if endpoint == "/expenses"
+        else client.get(url)
     )
     assert response.status_code == 404
 
 
 @pytest.mark.parametrize(
-    "amount", ["bad", "NaN", "Infinity", "-1.00", "0.00", "1.001", "1e2", "₹10.00", "10", 10, True, None, [], {}]
+    "amount",
+    [
+        "bad",
+        "NaN",
+        "Infinity",
+        "-1.00",
+        "0.00",
+        "1.001",
+        "1e2",
+        "₹10.00",
+        "10",
+        10,
+        True,
+        None,
+        [],
+        {},
+    ],
 )
 def test_bad_amounts(client, group_id, amount):
     response = client.post(f"/groups/{group_id}/expenses", json={"payer": "Asha", "amount": amount})

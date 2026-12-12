@@ -36,6 +36,17 @@ pytest
 
 The demo uses a temporary database and prints Dev paying Asha ₹34.00 and Rhea paying Asha ₹33.00.
 
+For the same code quality rules used by the workshop checker:
+
+```bash
+pip install ruff pytest-cov
+ruff check app tests main.py seed_data.py
+ruff format --check app tests main.py seed_data.py
+pytest --cov=app --cov-report=term-missing
+```
+
+Ruff checks E, F, I, and B rules with a 100-character line limit. Coverage must reach 100% of application lines, excluding the standalone demo. These checks also run in GitHub Actions.
+
 ## API
 
 | Method | Endpoint | Purpose |

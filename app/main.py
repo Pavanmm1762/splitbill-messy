@@ -1,13 +1,13 @@
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
-import sys
 
 # Make the app package importable when this file is executed directly.
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from fastapi import FastAPI
 import uvicorn
+from fastapi import FastAPI
 
 from app.db import initialize_database
 from app.exceptions import register_handlers

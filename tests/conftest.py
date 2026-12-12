@@ -13,6 +13,8 @@ def client(tmp_path, monkeypatch):
 
 @pytest.fixture
 def group_id(client):
-    response = client.post("/groups", json={"name": "Dinner", "participants": ["Dev", "Rhea", "Asha"]})
+    response = client.post(
+        "/groups", json={"name": "Dinner", "participants": ["Dev", "Rhea", "Asha"]}
+    )
     assert response.status_code == 201
     return response.json()["id"]

@@ -20,7 +20,9 @@ def record_expense(group_id: int, payload: ExpenseCreate) -> Expense:
     participants = payload.participants if payload.participants is not None else members
     if payload.payer not in members or any(person not in members for person in participants):
         raise InvalidExpense("payer and participants must belong to the group")
-    expense_id = db.insert_expense(group_id, payload.payer, payload.amount, payload.description, participants)
+    expense_id = db.insert_expense(
+        group_id, payload.payer, payload.amount, payload.description, participants
+    )
     return Expense(id=expense_id, **{**payload.model_dump(), "participants": participants})
 
 
